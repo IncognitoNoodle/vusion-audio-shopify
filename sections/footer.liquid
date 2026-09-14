@@ -108,7 +108,6 @@
                           else
                             assign v360_path = pages.v360.url
                           endif
-                          assign models_url = v360_path | append: '#models'
                           assign experience_url = v360_path | append: '#experience'
                           assign supper_url = v360_path | append: '#supper'
                           assign faq_url = v360_path | append: '#faq'
@@ -140,12 +139,12 @@
                               <ul class="footer-block__details-content list-unstyled">
                                 {%- if col == 'Shop' -%}
                                   <li>
-                                    <a href="{{ models_url }}" class="link link--text list-menu__item list-menu__item--link">
+                                    <a href="{{ v360_path }}" class="link link--text list-menu__item list-menu__item--link">
                                       Vusion V360
                                     </a>
                                   </li>
                                   <li>
-                                    <a href="{{ models_url }}" class="link link--text list-menu__item list-menu__item--link">
+                                    <a href="{{ v360_path }}" class="link link--text list-menu__item list-menu__item--link">
                                       Vusion V360 Pro
                                     </a>
                                   </li>

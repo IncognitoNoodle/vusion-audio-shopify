@@ -1,30 +1,25 @@
 {%- doc -%}
-  Outputs the custom-order URL for a V360 product, or nothing.
+  Outputs the V360 landing URL for a V360 product, or nothing.
+  Collection cards, search, and product-page intercepts use this so shoppers
+  land at the top of /pages/v360 — not custom order, not #models.
 
-  @param {product} product - Product to map to /pages/v360-order
+  @param {product} product - Product to map to /pages/v360
 {%- enddoc -%}
 {%- unless product == blank -%}
   {%- liquid
     assign handle_key = product.handle | downcase
     assign title_key = product.title | downcase
-    assign is_v360_pro = false
     assign is_v360 = false
-    if handle_key == 'vusion-v360-pro-6-drivers'
-      assign is_v360_pro = true
-    endif
-    if handle_key == 'helyes-ambient-aware-iem'
-      assign is_v360_pro = true
-    endif
-    if handle_key contains 'v360-pro'
-      assign is_v360_pro = true
-    endif
-    if title_key contains 'v360 pro'
-      assign is_v360_pro = true
-    endif
     if handle_key == 'vusion-v360-dj-iem-3-drivers'
       assign is_v360 = true
     endif
     if handle_key == 'vusion-v360-pro-copy'
+      assign is_v360 = true
+    endif
+    if handle_key == 'vusion-v360-pro-6-drivers'
+      assign is_v360 = true
+    endif
+    if handle_key == 'helyes-ambient-aware-iem'
       assign is_v360 = true
     endif
     if handle_key contains 'v360'
@@ -33,15 +28,13 @@
     if title_key contains 'v360'
       assign is_v360 = true
     endif
-    if pages['v360-order'] != blank
-      assign order_base = pages['v360-order'].url
+    if pages.v360 != blank
+      assign landing_url = pages.v360.url
     else
-      assign order_base = '/pages/v360-order'
+      assign landing_url = '/pages/v360'
     endif
   -%}
-  {%- if is_v360_pro -%}
-    {{- order_base | append: '?model=v360-pro' -}}
-  {%- elsif is_v360 -%}
-    {{- order_base | append: '?model=v360' -}}
+  {%- if is_v360 -%}
+    {{- landing_url -}}
   {%- endif -%}
 {%- endunless -%}

@@ -25,19 +25,18 @@
   margin: 0;
 }
 
-.vusion-convusion-lead {
+.vusion-convusion .vusion-convusion-lead {
   font-size: var(--vh-fs-lede);
   line-height: 1.55;
   color: var(--vh-ink);
   max-width: 640px;
 }
 
-.vusion-convusion-muted,
-.vusion-convusion-lead.vusion-convusion-muted {
+.vusion-convusion .vusion-convusion-muted {
   color: var(--vh-ink-dim);
 }
 
-.vusion-convusion-body {
+.vusion-convusion .vusion-convusion-body {
   color: var(--vh-ink-dim);
   line-height: 1.65;
   margin-top: 18px !important;
@@ -51,13 +50,13 @@
   margin-top: 20px;
 }
 
-.vusion-convusion-btn--light {
+.vusion-v360 .vusion-convusion-btn--light {
   background: var(--vh-ink);
   color: var(--vh-bg);
   font-weight: 500;
 }
 
-.vusion-convusion-btn--light:hover {
+.vusion-v360 .vusion-convusion-btn--light:hover {
   background: #ffffff;
   transform: translateY(-1px);
 }
@@ -133,7 +132,7 @@
   margin: 0 0 26px;
 }
 
-.vusion-convusion-hero .vusion-convusion-lead {
+.vusion-convusion-hero .vusion-convusion-lead.vusion-convusion-lead {
   color: var(--vh-ink-dim);
   margin-bottom: 38px;
 }
@@ -241,7 +240,7 @@
   margin-bottom: 0;
 }
 
-.vusion-convusion-films__head .vusion-convusion-lead {
+.vusion-convusion-films__head .vusion-convusion-lead.vusion-convusion-lead {
   max-width: 460px;
 }
 

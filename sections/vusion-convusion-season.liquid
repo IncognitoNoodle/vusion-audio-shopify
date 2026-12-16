@@ -116,7 +116,9 @@
       {%- if section.settings.modal_eyebrow != blank -%}
         <div class="vusion-v360-eyebrow">{{ section.settings.modal_eyebrow | escape }}</div>
       {%- endif -%}
-      <h2 class="vusion-v360-disp" id="ConvusionSignupTitle">{{ section.settings.modal_heading | escape }}</h2>
+      <h2 class="vusion-v360-disp" id="ConvusionSignupTitle">
+        {{- section.settings.modal_heading | default: section.settings.signup_label | escape -}}
+      </h2>
       {%- if section.settings.modal_text != blank -%}
         <p>{{ section.settings.modal_text | escape }}</p>
       {%- endif -%}

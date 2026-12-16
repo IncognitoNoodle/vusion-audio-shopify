@@ -1,0 +1,179 @@
+{{ 'vusion-v360.css' | asset_url | stylesheet_tag }}
+{{ 'vusion-convusion.css' | asset_url | stylesheet_tag }}
+
+<script src="{{ 'vusion-v360.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'vusion-convusion.js' | asset_url }}" defer="defer"></script>
+
+<div
+  class="vusion-v360 vusion-convusion vusion-convusion--panel vusion-convusion-season vusion-v360-band"
+  id="{{ section.settings.anchor_id | default: 'season' | handleize }}"
+>
+  <div class="vusion-v360-wrap">
+    <div class="vusion-v360-head vusion-v360-reveal">
+      {%- if section.settings.eyebrow != blank -%}
+        <div class="vusion-v360-eyebrow">{{ section.settings.eyebrow | escape }}</div>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="vusion-v360-disp">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.lead != blank -%}
+        <p class="vusion-convusion-lead vusion-convusion-muted">{{ section.settings.lead | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="vusion-convusion-cards">
+        {%- for block in section.blocks -%}
+          <div class="vusion-convusion-card vusion-v360-reveal" {{ block.shopify_attributes }}>
+            {%- if block.settings.month != blank -%}
+              <p class="vusion-convusion-accent">{{ block.settings.month | escape }}</p>
+            {%- endif -%}
+            {%- if block.settings.title != blank -%}
+              <h3>{{ block.settings.title | escape }}</h3>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <p>{{ block.settings.text | escape }}</p>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <div class="vusion-convusion-season__foot vusion-v360-reveal">
+      {%- if section.settings.foot_text != blank -%}
+        <p>{{ section.settings.foot_text | escape }}</p>
+      {%- endif -%}
+      <div class="vusion-v360-btn-row">
+        {%- if section.settings.signup_label != blank -%}
+          <button class="vusion-v360-btn vusion-v360-btn--primary" type="button" data-open-signup>
+            {{- section.settings.signup_label | escape -}}
+          </button>
+        {%- endif -%}
+        {%- if section.settings.instagram_label != blank and section.settings.instagram_link != blank -%}
+          <a
+            class="vusion-v360-btn vusion-v360-btn--outline"
+            href="{{ section.settings.instagram_link }}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{- section.settings.instagram_label | escape -}}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  {%- assign signup_result = false -%}
+  {%- capture signup_form -%}
+    {%- form 'customer', id: 'ConvusionSignupForm', class: 'vusion-convusion-signup' -%}
+      <input type="hidden" name="contact[tags]" value="{{ section.settings.tags | escape }}">
+      <label for="ConvusionSignupEmail">{{ section.settings.email_label | escape }}</label>
+      <div class="vusion-convusion-signup__row">
+        <input
+          type="email"
+          id="ConvusionSignupEmail"
+          name="contact[email]"
+          placeholder="you@email.com"
+          autocomplete="email"
+          autocapitalize="off"
+          spellcheck="false"
+          required
+        >
+        <button class="vusion-v360-btn vusion-v360-btn--primary" type="submit">
+          {{- section.settings.submit_label | escape -}}
+        </button>
+      </div>
+      {%- if section.settings.consent_text != blank -%}
+        <label class="vusion-convusion-signup__consent">
+          <input type="checkbox" name="contact[accepts_marketing]" value="true" required>
+          {{ section.settings.consent_text | escape }}
+        </label>
+      {%- endif -%}
+      <div class="vusion-convusion-signup__msg" role="status" aria-live="polite">
+        {%- if form.posted_successfully? -%}
+          {%- assign signup_result = true -%}
+          <p>{{ section.settings.success_text | escape }}</p>
+        {%- elsif form.errors -%}
+          {%- assign signup_result = true -%}
+          <div class="vusion-convusion-signup__msg--error">{{ form.errors | default_errors }}</div>
+        {%- endif -%}
+      </div>
+    {%- endform -%}
+  {%- endcapture -%}
+
+  <div
+    class="vusion-convusion-modal"
+    id="ConvusionSignup"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="ConvusionSignupTitle"
+    {% if signup_result %}
+      data-has-result
+    {% endif %}
+  >
+    <div class="vusion-convusion-modal__card">
+      <button class="vusion-convusion-modal__close" type="button" aria-label="Close" data-close-signup>&times;</button>
+      {%- if section.settings.modal_eyebrow != blank -%}
+        <div class="vusion-v360-eyebrow">{{ section.settings.modal_eyebrow | escape }}</div>
+      {%- endif -%}
+      <h2 class="vusion-v360-disp" id="ConvusionSignupTitle">{{ section.settings.modal_heading | escape }}</h2>
+      {%- if section.settings.modal_text != blank -%}
+        <p>{{ section.settings.modal_text | escape }}</p>
+      {%- endif -%}
+      {{ signup_form }}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ConVusion Season",
+  "tag": "section",
+  "class": "vusion-v360-section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Season 2027" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Four mornings, one season" },
+    { "type": "textarea", "id": "lead", "label": "Lead text" },
+    { "type": "text", "id": "foot_text", "label": "Footer text", "default": "Be the first to know when tickets drop." },
+    { "type": "text", "id": "signup_label", "label": "Signup button label", "default": "Get ticket updates" },
+    { "type": "text", "id": "instagram_label", "label": "Instagram button label", "default": "Follow @convusioncoffee" },
+    { "type": "url", "id": "instagram_link", "label": "Instagram link", "default": "https://www.instagram.com/convusioncoffee/" },
+    { "type": "text", "id": "anchor_id", "label": "Anchor ID", "default": "season" },
+    { "type": "header", "content": "Ticket-updates popup" },
+    { "type": "text", "id": "modal_eyebrow", "label": "Eyebrow", "default": "Season 2027" },
+    { "type": "text", "id": "modal_heading", "label": "Heading", "default": "Be first on the dance floor" },
+    { "type": "textarea", "id": "modal_text", "label": "Text" },
+    { "type": "text", "id": "email_label", "label": "Email label", "default": "Email address" },
+    { "type": "text", "id": "submit_label", "label": "Submit button label", "default": "Notify me" },
+    { "type": "textarea", "id": "consent_text", "label": "Consent checkbox text" },
+    { "type": "text", "id": "success_text", "label": "Success message", "default": "You’re on the list. We’ll email you when tickets go live." },
+    {
+      "type": "text",
+      "id": "tags",
+      "label": "Customer tags",
+      "info": "Saved on every signup in Customers.",
+      "default": "newsletter, convusion, convusion-2027"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "month",
+      "name": "Month",
+      "settings": [
+        { "type": "text", "id": "month", "label": "Month", "default": "April" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "ConVusion Season"
+    }
+  ]
+}
+{% endschema %}

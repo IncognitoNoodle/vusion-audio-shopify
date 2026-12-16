@@ -42,7 +42,7 @@
 
     <div class="vusion-v360-btn-row">
       {%- if section.settings.button_1_label != blank -%}
-        <a class="vusion-v360-btn vusion-v360-btn--primary" href="{{ section.settings.button_1_link | default: '#aftermovies' }}">
+        <a class="vusion-v360-btn vusion-v360-btn--primary" href="{{ section.settings.button_1_link | default: '#aftermovies' | escape }}">
           {{- section.settings.button_1_label | escape -}}
         </a>
       {%- endif -%}
@@ -52,7 +52,7 @@
         </button>
       {%- endif -%}
       {%- if section.settings.button_3_label != blank -%}
-        <a class="vusion-v360-btn vusion-v360-btn--outline" href="{{ section.settings.button_3_link | default: '#partner-with-us' }}">
+        <a class="vusion-v360-btn vusion-v360-btn--outline" href="{{ section.settings.button_3_link | default: '#partner-with-us' | escape }}">
           {{- section.settings.button_3_label | escape -}}
         </a>
       {%- endif -%}

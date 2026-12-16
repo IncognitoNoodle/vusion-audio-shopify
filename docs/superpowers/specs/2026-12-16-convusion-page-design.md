@@ -53,7 +53,7 @@ V360 landing page (`/pages/v360`), so the team can edit it in the theme editor.
 |---|---|
 | `assets/vusion-convusion.css` | Marquee, hero bg/meta, pillars, films/player, slots, gallery mosaic, partners grid, months, CTA band, modal |
 | `assets/vusion-convusion.js` | Aftermovie play/"coming soon"; signup modal open/close/Escape/focus return; reopen with success message after `?customer_posted=true` |
-| `assets/vusion-convusion-*.webp` | 14 images extracted from the design HTML |
+| `assets/vusion-convusion-*.webp` | 12 images extracted from the design HTML (header/footer brand mark not needed) |
 | `sections/vusion-convusion-hero.liquid` | bg image, logo, eyebrow, heading (textarea → `<br>`), lede, 3 buttons, meta blocks |
 | `sections/vusion-convusion-marquee.liquid` | word blocks, repeated for seamless loop |
 | `sections/vusion-convusion-about.liquid` | eyebrow, heading, lead, body, image; pillar blocks (`#about`) |

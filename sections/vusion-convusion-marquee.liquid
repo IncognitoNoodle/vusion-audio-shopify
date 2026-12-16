@@ -1,0 +1,55 @@
+{{ 'vusion-v360.css' | asset_url | stylesheet_tag }}
+{{ 'vusion-convusion.css' | asset_url | stylesheet_tag }}
+
+{%- if section.blocks.size > 0 -%}
+  <div class="vusion-v360 vusion-convusion vusion-convusion-marquee" aria-hidden="true">
+    <div class="vusion-convusion-marquee__track">
+      {%- comment -%} Four runs: the track scrolls by half its width for a seamless loop. {%- endcomment -%}
+      {%- for i in (1..4) -%}
+        {%- for block in section.blocks -%}
+          <span class="vusion-convusion-marquee__word" {% if i == 1 %}{{ block.shopify_attributes }}{% endif %}>
+            {{- block.settings.text | escape -}}
+          </span>
+        {%- endfor -%}
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "ConVusion Marquee",
+  "tag": "section",
+  "class": "vusion-v360-section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "blocks": [
+    {
+      "type": "word",
+      "name": "Word",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Music"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "ConVusion Marquee",
+      "blocks": [
+        { "type": "word", "settings": { "text": "Music" } },
+        { "type": "word", "settings": { "text": "Movement" } },
+        { "type": "word", "settings": { "text": "Community" } },
+        { "type": "word", "settings": { "text": "Coffee" } },
+        { "type": "word", "settings": { "text": "Conscious celebration" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

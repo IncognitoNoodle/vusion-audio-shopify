@@ -1,0 +1,160 @@
+{{ 'vusion-v360.css' | asset_url | stylesheet_tag }}
+{{ 'vusion-convusion.css' | asset_url | stylesheet_tag }}
+
+<script src="{{ 'vusion-v360.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'vusion-convusion.js' | asset_url }}" defer="defer"></script>
+
+<div
+  class="vusion-v360 vusion-convusion vusion-convusion--panel vusion-v360-band"
+  id="{{ section.settings.anchor_id | default: 'aftermovies' | handleize }}"
+>
+  <div class="vusion-v360-wrap">
+    <div class="vusion-convusion-films__head vusion-v360-reveal">
+      <div class="vusion-v360-head">
+        {%- if section.settings.eyebrow != blank -%}
+          <div class="vusion-v360-eyebrow">{{ section.settings.eyebrow | escape }}</div>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="vusion-v360-disp">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.lede != blank -%}
+        <p class="vusion-convusion-lead vusion-convusion-muted">{{ section.settings.lede | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="vusion-convusion-films">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            case forloop.index
+              when 1
+                assign fallback = 'vusion-convusion-film-about.webp'
+                assign fallback_w = 848
+                assign fallback_h = 694
+              when 2
+                assign fallback = 'vusion-convusion-film-ade.webp'
+                assign fallback_w = 1600
+                assign fallback_h = 1067
+              else
+                assign fallback = ''
+            endcase
+
+            assign video_src = ''
+            assign video_poster = ''
+            if block.settings.video != blank
+              assign mp4 = block.settings.video.sources | where: 'format', 'mp4' | first
+              if mp4
+                assign video_src = mp4.url
+              endif
+              if block.settings.video.preview_image
+                assign video_poster = block.settings.video.preview_image | image_url: width: 1600
+              endif
+            endif
+            if block.settings.poster != blank
+              assign video_poster = block.settings.poster | image_url: width: 1600
+            elsif video_poster == blank and fallback != blank
+              assign video_poster = fallback | asset_url
+            endif
+          -%}
+          <article class="vusion-convusion-film vusion-v360-reveal" {{ block.shopify_attributes }}>
+            <div class="vusion-convusion-film__frame">
+              <video
+                class="vusion-convusion-film__video"
+                data-video-src="{{ video_src }}"
+                preload="none"
+                playsinline
+                controls
+                {% if video_poster != blank %}
+                  poster="{{ video_poster }}"
+                {% endif %}
+                aria-label="{{ block.settings.title | escape }}"
+              ></video>
+              {%- render 'vusion-convusion-image',
+                image: block.settings.poster,
+                fallback: fallback,
+                alt: block.settings.poster_alt,
+                class: 'vusion-convusion-film__poster',
+                width: fallback_w,
+                height: fallback_h,
+                sizes: '(min-width: 960px) 50vw, 100vw'
+              -%}
+              {%- if block.settings.tag != blank -%}
+                <span class="vusion-convusion-film__tag">{{ block.settings.tag | escape }}</span>
+              {%- endif -%}
+              <button
+                class="vusion-convusion-film__play"
+                type="button"
+                data-convusion-play
+                aria-label="Play {{ block.settings.tag | default: 'aftermovie' | escape }}: {{ block.settings.title | escape }}"
+              >
+                <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6 4l15 8-15 8z"/></svg>
+              </button>
+              <span class="vusion-convusion-film__soon">{{ section.settings.soon_text | escape }}</span>
+            </div>
+            <div class="vusion-convusion-film__info">
+              {%- if block.settings.eyebrow != blank -%}
+                <div class="vusion-v360-eyebrow">{{ block.settings.eyebrow | escape }}</div>
+              {%- endif -%}
+              {%- if block.settings.title != blank -%}
+                <h3>{{ block.settings.title | escape }}</h3>
+              {%- endif -%}
+              {%- if block.settings.text != blank -%}
+                <p>{{ block.settings.text | escape }}</p>
+              {%- endif -%}
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ConVusion Aftermovies",
+  "tag": "section",
+  "class": "vusion-v360-section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Aftermovies" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Feel the morning" },
+    { "type": "textarea", "id": "lede", "label": "Supporting text" },
+    { "type": "text", "id": "soon_text", "label": "No-video notice", "default": "Video coming soon" },
+    { "type": "text", "id": "anchor_id", "label": "Anchor ID", "default": "aftermovies" }
+  ],
+  "blocks": [
+    {
+      "type": "film",
+      "name": "Aftermovie",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video",
+          "info": "Upload in Content > Files. Empty shows the no-video notice."
+        },
+        {
+          "type": "image_picker",
+          "id": "poster",
+          "label": "Poster image",
+          "info": "Empty uses the theme image (first two aftermovies)."
+        },
+        { "type": "text", "id": "poster_alt", "label": "Poster alt text" },
+        { "type": "text", "id": "tag", "label": "Tag", "default": "Aftermovie 01" },
+        { "type": "text", "id": "eyebrow", "label": "Date and place" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "ConVusion Aftermovies"
+    }
+  ]
+}
+{% endschema %}

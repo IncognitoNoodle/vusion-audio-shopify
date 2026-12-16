@@ -1,0 +1,124 @@
+{{ 'vusion-v360.css' | asset_url | stylesheet_tag }}
+{{ 'vusion-convusion.css' | asset_url | stylesheet_tag }}
+
+<script src="{{ 'vusion-v360.js' | asset_url }}" defer="defer"></script>
+
+<div class="vusion-v360 vusion-convusion vusion-v360-band" id="{{ section.settings.anchor_id | default: 'about' | handleize }}">
+  <div class="vusion-v360-wrap">
+    <div class="vusion-convusion-split">
+      <div class="vusion-v360-head vusion-v360-reveal">
+        {%- if section.settings.eyebrow != blank -%}
+          <div class="vusion-v360-eyebrow">{{ section.settings.eyebrow | escape }}</div>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="vusion-v360-disp">{{ section.settings.heading | escape | newline_to_br }}</h2>
+        {%- endif -%}
+        {%- if section.settings.lead != blank -%}
+          <p class="vusion-convusion-lead">{{ section.settings.lead | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.body != blank -%}
+          <p class="vusion-convusion-body">{{ section.settings.body | escape }}</p>
+        {%- endif -%}
+      </div>
+      <div class="vusion-v360-reveal">
+        {%- render 'vusion-convusion-image',
+          image: section.settings.image,
+          fallback: 'vusion-convusion-about.webp',
+          alt: section.settings.image_alt,
+          class: 'vusion-convusion-about__image',
+          width: 1600,
+          height: 1067,
+          sizes: '(min-width: 960px) 45vw, 100vw'
+        -%}
+      </div>
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="vusion-convusion-cards">
+        {%- for block in section.blocks -%}
+          <div class="vusion-convusion-card vusion-v360-reveal" {{ block.shopify_attributes }}>
+            {%- if block.settings.number != blank -%}
+              <p class="vusion-convusion-accent">{{ block.settings.number | escape }}</p>
+            {%- endif -%}
+            {%- if block.settings.title != blank -%}
+              <h3>{{ block.settings.title | escape }}</h3>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <p>{{ block.settings.text | escape }}</p>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ConVusion About",
+  "tag": "section",
+  "class": "vusion-v360-section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "What is ConVusion"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The morning is\nthe new night."
+    },
+    {
+      "type": "textarea",
+      "id": "lead",
+      "label": "Lead text"
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body text"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "Empty uses the theme image."
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image alt text",
+      "default": "Guests cheering and dancing at a ConVusion morning"
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Anchor ID",
+      "default": "about"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "Pillar",
+      "settings": [
+        { "type": "text", "id": "number", "label": "Number", "default": "01" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Music" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "ConVusion About"
+    }
+  ]
+}
+{% endschema %}

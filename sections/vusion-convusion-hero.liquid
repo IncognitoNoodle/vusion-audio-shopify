@@ -1,0 +1,177 @@
+{{ 'vusion-v360.css' | asset_url | stylesheet_tag }}
+{{ 'vusion-convusion.css' | asset_url | stylesheet_tag }}
+
+<script src="{{ 'vusion-convusion.js' | asset_url }}" defer="defer"></script>
+
+<div class="vusion-v360 vusion-convusion vusion-convusion-hero">
+  {%- render 'vusion-convusion-image',
+    image: section.settings.image,
+    fallback: 'vusion-convusion-hero.webp',
+    alt: section.settings.image_alt,
+    class: 'vusion-convusion-hero__bg',
+    width: 1600,
+    height: 900,
+    loading: 'eager'
+  -%}
+
+  <div class="vusion-v360-wrap">
+    {%- render 'vusion-convusion-image',
+      image: section.settings.logo,
+      fallback: 'vusion-convusion-logo.webp',
+      alt: 'ConVusion',
+      class: 'vusion-convusion-hero__logo',
+      width: 714,
+      height: 666,
+      sizes: '160px',
+      loading: 'eager'
+    -%}
+
+    {%- if section.settings.eyebrow != blank -%}
+      <div class="vusion-v360-eyebrow">{{ section.settings.eyebrow | escape }}</div>
+    {%- endif -%}
+
+    {%- if section.settings.heading != blank -%}
+      <h1 class="vusion-v360-disp vusion-convusion-hero__heading">
+        {{- section.settings.heading | escape | newline_to_br -}}
+      </h1>
+    {%- endif -%}
+
+    {%- if section.settings.lede != blank -%}
+      <p class="vusion-convusion-lead">{{ section.settings.lede | escape }}</p>
+    {%- endif -%}
+
+    <div class="vusion-v360-btn-row">
+      {%- if section.settings.button_1_label != blank -%}
+        <a class="vusion-v360-btn vusion-v360-btn--primary" href="{{ section.settings.button_1_link | default: '#aftermovies' | escape }}">
+          {{- section.settings.button_1_label | escape -}}
+        </a>
+      {%- endif -%}
+      {%- if section.settings.signup_label != blank -%}
+        <button class="vusion-v360-btn vusion-convusion-btn--light" type="button" data-open-signup>
+          {{- section.settings.signup_label | escape -}}
+        </button>
+      {%- endif -%}
+      {%- if section.settings.button_3_label != blank -%}
+        <a class="vusion-v360-btn vusion-v360-btn--outline" href="{{ section.settings.button_3_link | default: '#partner-with-us' | escape }}">
+          {{- section.settings.button_3_label | escape -}}
+        </a>
+      {%- endif -%}
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="vusion-convusion-hero__meta">
+        {%- for block in section.blocks -%}
+          <span {{ block.shopify_attributes }}>
+            {%- if block.settings.bold != blank -%}<b>{{ block.settings.bold | escape }}</b>{%- endif -%}
+            {%- if block.settings.bold != blank and block.settings.text != blank %} · {% endif -%}
+            {{- block.settings.text | escape -}}
+          </span>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ConVusion Hero",
+  "tag": "section",
+  "class": "vusion-v360-section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background image",
+      "info": "Empty uses the theme image."
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Background image alt text",
+      "default": "DJ playing to a dancing crowd at a ConVusion morning rave"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo",
+      "info": "Empty uses the ConVusion logo."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "A Vusion Audio concept · Amsterdam"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Start your day\ndifferently."
+    },
+    {
+      "type": "textarea",
+      "id": "lede",
+      "label": "Supporting text",
+      "default": "Alcohol-free morning raves with house music, specialty coffee and a community that dances before 10 AM."
+    },
+    {
+      "type": "text",
+      "id": "button_1_label",
+      "label": "Primary button label",
+      "default": "Watch the aftermovies"
+    },
+    {
+      "type": "text",
+      "id": "button_1_link",
+      "label": "Primary button link",
+      "info": "Blank uses #aftermovies"
+    },
+    {
+      "type": "text",
+      "id": "signup_label",
+      "label": "Signup button label",
+      "info": "Opens the ticket-updates popup from the Season section.",
+      "default": "Get ticket updates"
+    },
+    {
+      "type": "text",
+      "id": "button_3_label",
+      "label": "Outline button label",
+      "default": "Partner with us"
+    },
+    {
+      "type": "text",
+      "id": "button_3_link",
+      "label": "Outline button link",
+      "info": "Blank uses #partner-with-us"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "meta",
+      "name": "Info item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "bold",
+          "label": "Highlighted text"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "ConVusion Hero"
+    }
+  ]
+}
+{% endschema %}

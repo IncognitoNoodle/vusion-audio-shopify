@@ -406,6 +406,10 @@
   gap: 14px;
 }
 
+.vusion-convusion-gallery__item {
+  display: contents;
+}
+
 .vusion-convusion-gallery__grid img {
   width: 100%;
   height: 100%;

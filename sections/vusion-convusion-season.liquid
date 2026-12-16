@@ -52,7 +52,7 @@
         {%- if section.settings.instagram_label != blank and section.settings.instagram_link != blank -%}
           <a
             class="vusion-v360-btn vusion-v360-btn--outline"
-            href="{{ section.settings.instagram_link }}"
+            href="{{ section.settings.instagram_link | escape }}"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -142,7 +142,7 @@
     { "type": "text", "id": "foot_text", "label": "Footer text", "default": "Be the first to know when tickets drop." },
     { "type": "text", "id": "signup_label", "label": "Signup button label", "default": "Get ticket updates" },
     { "type": "text", "id": "instagram_label", "label": "Instagram button label", "default": "Follow @convusioncoffee" },
-    { "type": "url", "id": "instagram_link", "label": "Instagram link", "default": "https://www.instagram.com/convusioncoffee/" },
+    { "type": "text", "id": "instagram_link", "label": "Instagram link", "default": "https://www.instagram.com/convusioncoffee/" },
     { "type": "text", "id": "anchor_id", "label": "Anchor ID", "default": "season" },
     { "type": "header", "content": "Ticket-updates popup" },
     { "type": "text", "id": "modal_eyebrow", "label": "Eyebrow", "default": "Season 2027" },

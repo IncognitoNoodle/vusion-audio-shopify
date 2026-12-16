@@ -1,0 +1,40 @@
+{%- comment -%}
+  ConVusion image: editor image if set, otherwise the theme asset fallback.
+  Accepts:
+  - image: image_picker value (optional)
+  - fallback: asset filename, e.g. 'vusion-convusion-hero.webp'
+  - alt: alt text (editor image alt wins when set)
+  - class: CSS class
+  - width / height: fallback asset dimensions
+  - sizes: responsive sizes for editor images
+  - loading: 'lazy' (default) or 'eager'
+{%- endcomment -%}
+{%- liquid
+  assign img_alt = alt
+  if image != blank and image.alt != blank
+    assign img_alt = image.alt
+  endif
+  assign img_loading = loading | default: 'lazy'
+  assign img_sizes = sizes | default: '100vw'
+-%}
+{%- if image != blank -%}
+  {{
+    image
+    | image_url: width: 1600
+    | image_tag:
+      loading: img_loading,
+      widths: '400, 800, 1200, 1600',
+      sizes: img_sizes,
+      alt: img_alt,
+      class: class
+  }}
+{%- elsif fallback != blank -%}
+  <img
+    class="{{ class }}"
+    src="{{ fallback | asset_url }}"
+    alt="{{ img_alt | escape }}"
+    width="{{ width }}"
+    height="{{ height }}"
+    loading="{{ img_loading }}"
+  >
+{%- endif -%}
